@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login & Signup</title>
+    <style>
+        /* Basic styling for better appearance */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        form {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN FORM SECTION -->
+    <h3>Login to Your Account</h3>
+    <form id="login">
+        <!-- Email input field -->
+        <input type="email" id="loginEmail" placeholder="Enter your email"><br>
+        
+        <!-- Password input field -->
+        <input type="password" id="loginPass" placeholder="Enter your password"><br>
+        
+        <!-- Login button - type="button" prevents form submission -->
+        <button type="button" onclick="handleLogin()">Login</button>
+    </form>
+
+    <!-- SIGNUP FORM SECTION -->
+    <h3>Create New Account</h3>
+    <form id="signup">
+        <!-- Name input field -->
+        <input type="text" id="signupName" placeholder="Enter your full name"><br>
+        
+        <!-- Email input field -->
+        <input type="email" id="signupEmail" placeholder="Enter your email"><br>
+        
+        <!-- Password input field -->
+        <input type="password" id="signupPass" placeholder="Create a password"><br>
+        
+        <!-- Signup button - type="button" prevents form submission -->
+        <button type="button" onclick="handleSignup()">Sign Up</button>
+    </form>
+
+    <script>
+        // =============================================
+        // LOGIN FUNCTION
+        // =============================================
+        function handleLogin() {
+            // Get values from login form inputs
+            // document.getElementById() finds the HTML element with the specified ID
+            // .value gets the text that user typed into the input field
+            let email = document.getElementById('loginEmail').value;
+            let password = document.getElementById('loginPass').value;
+            
+            // =============================================
+            // VALIDATION CHECK
+            // =============================================
+            // Check if both email and password are not empty
+            // && means AND - both conditions must be true
+            if (email && password) {
+                // If validation passes, show success message
+                alert('Login successful! Welcome back.');
+                
+                // Clear the form after successful login
+                // reset() method clears all input fields in the form
+                document.getElementById('login').reset();
+            } else {
+                // If validation fails, show error message
+                // This runs if either email OR password is empty
+                alert('Please fill in both email and password fields.');
+            }
+            // =============================================
+            // END OF VALIDATION
+            // =============================================
+        }
+
+        // =============================================
+        // SIGNUP FUNCTION
+        // =============================================
+        function handleSignup() {
+            // Get values from signup form inputs
+            let name = document.getElementById('signupName').value;
+            let email = document.getElementById('signupEmail').value;
+            let password = document.getElementById('signupPass').value;
+            
+            // =============================================
+            // VALIDATION CHECK
+            // =============================================
+            // Check if ALL THREE fields are not empty
+            // && means ALL conditions must be true
+            if (name && email && password) {
+                // If validation passes, show success message
+                alert('Account created successfully! Welcome to our platform.');
+                
+                // Clear the form after successful signup
+                document.getElementById('signup').reset();
+            } else {
+                // If validation fails, show error message
+                // This runs if ANY of the three fields is empty
+                alert('Please fill in all fields: name, email, and password.');
+            }
+            // =============================================
+            // END OF VALIDATION
+            // =============================================
+        }
+
+        // =============================================
+        // HOW THIS CODE WORKS:
+        // =============================================
+        // 1. User clicks Login button → browser runs handleLogin() function
+        // 2. handleLogin() gets the email and password values
+        // 3. It checks if both fields have text (not empty)
+        // 4. If YES: shows success alert and clears form
+        // 5. If NO: shows error alert asking to fill fields
+        //
+        // Same process for Signup button and handleSignup() function
+        // =============================================
+    </script>
+</body>
+</html>
